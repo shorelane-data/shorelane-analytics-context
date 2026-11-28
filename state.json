@@ -248,8 +248,8 @@
     "a46accfaf6cd68aa8bed18c50406412a3e0e5410": {
       "revision": "a46accfaf6cd68aa8bed18c50406412a3e0e5410",
       "content_digest": "253e4bf9af56e929598afaf0c37c103a4a43dfbe72121c0400b3dcc4d82c60e5",
-      "checked_at": "2026-11-28T14:43:35.715770+00:00",
-      "expires_at": "2026-11-29T14:43:35.715900+00:00",
+      "checked_at": "2026-11-28T23:05:41.907441+00:00",
+      "expires_at": "2026-11-29T23:05:41.907534+00:00",
       "sources": {
         "dbt_core": {
           "status": "checked",
@@ -259,5 +259,5 @@
       }
     }
   },
-  "last_source_check_run": "46156113920"
+  "last_source_check_run": "46199872794"
 }
