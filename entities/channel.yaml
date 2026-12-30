@@ -4,7 +4,9 @@ entities:
   aliases: [sales channel]
   description: The canonical sales channel of an order (fct_orders.channel).  # dbt-derived (model.fct_orders accepted_values)
   mappings:
-    d2c: Shop Direct — one-off storefront orders paid at checkout
+    d2c:
+      label: Shop Direct
+      aliases: [direct-to-consumer]
     business_subscription: Shorelane for Business — seat-based annual subscriptions
     marketplace: Shorelane Marketplace — third-party sellers; Shorelane keeps a commission (take)
   important: >
@@ -14,6 +16,7 @@ entities:
   analytical_notes: >
     Revenue measures attach to channel only through the originating order — fct_revenue carries
     no channel. Refunds inherit the original order's channel.
+    Shop Direct (d2c) covers one-off storefront orders paid at checkout.
   lineage:
   - source: dbt_core
     models: [fct_orders]

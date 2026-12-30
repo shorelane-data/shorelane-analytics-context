@@ -100,6 +100,15 @@ def _draft(item: dict) -> bool:
     return str(item.get("status", "confirmed")).strip().lower() == "draft"
 
 
+def _render_mapping_value(key, value) -> str:
+    """Plain values print as is; `{label, aliases}` prints the label, then its aliases."""
+    if not isinstance(value, dict):
+        return str(value)
+    text = str(value.get("label", key))
+    aliases = value.get("aliases") or []
+    return text + (f", also called {', '.join(map(str, aliases))}" if aliases else "")
+
+
 def _render_entity(e: dict, drafts: bool) -> str:
     lines = [f"### {e.get('name', '(unnamed)')}" + ("   _(draft — unconfirmed)_" if drafts and _draft(e) else "")]
     if e.get("description"):
@@ -109,7 +118,7 @@ def _render_entity(e: dict, drafts: bool) -> str:
     mappings = e.get("mappings") or {}
     if isinstance(mappings, dict) and mappings:
         lines.append("Value mappings:")
-        lines += [f"- `{k}` → {v}" for k, v in mappings.items()]
+        lines += [f"- `{k}` → {_render_mapping_value(k, v)}" for k, v in mappings.items()]
     if e.get("analytical_notes"):
         lines.append(f"Notes: {str(e['analytical_notes']).strip()}")
     return "\n".join(lines)
