@@ -2,10 +2,10 @@
 question: "What was revenue last quarter?"
 domain: revenue
 intent: >
-  Unqualified "revenue" means recognized revenue (GAAP), stated as an assumption.
+  Unqualified "revenue" means recognized revenue (GAAP), stated as an assumption. The
+  asker's team is unknown, so the default in company/terms.yaml applies.
   "Last quarter" is the most recent fully completed calendar quarter. Rejected
-  readings: GMV (Marketing's measure), billed revenue (FP&A), net revenue (Ops),
-  collected cash (Treasury), a sum across measures, trailing 90 days, or the
+  readings: GMV, billed revenue, net revenue, collected cash, a sum across measures, trailing 90 days, or the
   current partial quarter.
 ir:
   metric: recognized_revenue
