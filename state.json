@@ -371,8 +371,8 @@
     "f4a29c9ffc81374602f04155988a67156dd5a97b": {
       "revision": "f4a29c9ffc81374602f04155988a67156dd5a97b",
       "content_digest": "fae25544f8a2532b2556d1b610183973dafd34b07e14ee3b540072e3693b0e95",
-      "checked_at": "2026-12-31T04:14:58.108152+00:00",
-      "expires_at": "2027-01-01T04:14:58.108262+00:00",
+      "checked_at": "2026-12-31T13:38:53.882619+00:00",
+      "expires_at": "2027-01-01T13:38:53.882732+00:00",
       "sources": {
         "dbt_core": {
           "status": "checked",
@@ -382,5 +382,5 @@
       }
     }
   },
-  "last_source_check_run": "52899751959"
+  "last_source_check_run": "52974606045"
 }
