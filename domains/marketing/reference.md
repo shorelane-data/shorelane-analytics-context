@@ -9,7 +9,7 @@
 - **Canonical table** — `nodal-shorelane.shorelane.fct_orders`
 
 ## Routing triggers
-- IF marketing asks for "revenue" → GMV (`order_gmv` for slices; `revenue.gmv` for totals); state it.
+- IF the question says "revenue" or "sales" without naming a measure → follow `company/terms.yaml`. When that gives GMV, use `revenue.gmv` for totals and `order_gmv` for slices.
 - IF GMV by channel / segment → `order_gmv` (SUM `gross_amount` on `fct_orders` at order date); reconcile to `revenue.gmv`.
 - IF AOV → `aov` = `consumer_gmv` ÷ `consumer_orders` (d2c + marketplace) by default; an all-channel AOV must be labelled.
 - IF CAC → `cac` = `ad_spend` ÷ `new_d2c_customers` (distinct first-ever d2c customers). DO NOT sum `attributed_new_d2c_customers_day_total` across platform rows; DO NOT use `reported_conversions`.

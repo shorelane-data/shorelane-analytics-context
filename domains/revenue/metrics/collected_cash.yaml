@@ -2,7 +2,7 @@
 # dbt-derived (model.fct_revenue accepted_values: measure_name)
 name: collected_cash
 definition: >
-  Cash that actually arrived, minus refunds paid back out. Subscription invoices collect after billing (net-30); bad-debt invoices never land. Treasury/Controller's measure.
+  Cash that actually arrived, minus refunds paid back out. Subscription invoices collect after billing (net-30); bad-debt invoices never land.
 aliases: ['cash collected', 'collections']
 grain: one fct_revenue row = one underlying money movement (identifiers dropped); sum amount over an explicit activity_date range
 temporal_kind: flow

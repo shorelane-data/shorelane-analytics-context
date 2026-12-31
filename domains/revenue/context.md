@@ -2,10 +2,11 @@
 
 <!-- status: draft — simulated-analyst answers; not human-confirmed. -->
 
-Shorelane has no single "revenue". Five teams each own a measure — Finance
-recognized revenue (GAAP, the official number), Marketing GMV, Ops net revenue,
-FP&A billed revenue, Treasury collected cash — and the same question returns
-different correct numbers depending on who asks. The measures differ in what
+Shorelane has no single "revenue". Four teams each watch a different measure —
+Finance recognized revenue (GAAP, the official number), Marketing GMV, Operations
+net revenue, FP&A billed revenue — and collected cash is a fifth. The same question
+has different correct answers depending on who asks; `company/terms.yaml` holds the
+rule for which measure the word means. The measures differ in what
 they count (full ticket vs Shorelane's take), when they count it (order,
 recognition, invoice or collection date), and how refunds enter.
 
