@@ -56,6 +56,7 @@ jobs:
           fi
           python -m eval_harness.run \
             --adapter acf \
+            --model claude-sonnet-5-6 \
             --domains "$NODAL_CHANGED_DOMAINS" \
             --report pr-comment | tee eval-report.md
         # Draft/blocked seeds are excluded; missing execution evidence is skipped.
