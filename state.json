@@ -1278,7 +1278,20 @@
           "digest": "da5d061c0bec4aa11efbe71f8d249a67be3888ad85750460c860df13d510d5fb"
         }
       }
+    },
+    "6c1a504c0bd4ea4ccae9ee1b4533fa0f68560943": {
+      "revision": "6c1a504c0bd4ea4ccae9ee1b4533fa0f68560943",
+      "content_digest": "aaa6d332c69205eecc05360a4619aca44a810cf0343deb138b462719300e4459",
+      "checked_at": "2026-12-31T19:34:26.455606+00:00",
+      "expires_at": "2027-01-01T19:34:26.455677+00:00",
+      "sources": {
+        "dbt_core": {
+          "status": "checked",
+          "revision": "sha256:da5d061c0bec4aa11efbe71f8d249a67be3888ad85750460c860df13d510d5fb",
+          "digest": "da5d061c0bec4aa11efbe71f8d249a67be3888ad85750460c860df13d510d5fb"
+        }
+      }
     }
   },
-  "last_source_check_run": "53025985194"
+  "last_source_check_run": "53026151223"
 }
