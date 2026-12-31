@@ -26,8 +26,8 @@ Three channels (canonical `channel` values):
   Shorelane keeps a commission (its "take"). Refunds occur.
 
 "Revenue" has five distinct measures (recognized, GMV, net, billed, collected
-cash) owned by different teams; the headline official number is recognized
-revenue. _To be confirmed — see terminology._
+cash), and teams use the word for different ones. Finance's official number is
+recognized revenue. `company/terms.yaml` says which measure the word means for whom.
 
 ## Core unit of value
 No single unit across the business — each domain has its own:

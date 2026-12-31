@@ -1,0 +1,31 @@
+# Words that mean different metrics to different teams. This file holds the rule, once;
+# Markdown explains why the teams differ and points here.
+# Rules confirmed by Ron Potok 2026-12-31 (previously simulated drafts, company-002).
+# Approval comes from protected merge.
+teams:
+  finance: Finance            # no rule of its own: the default is Finance's measure
+  marketing: Marketing
+  operations: Operations
+  fpa: FP&A
+terms:
+  revenue:
+    choices:
+    - revenue.recognized_revenue
+    - revenue.gmv
+    - revenue.net_revenue
+    - revenue.billed_revenue
+    - revenue.collected_cash
+    default: revenue.recognized_revenue
+    by_team:
+      marketing: revenue.gmv
+      operations: revenue.net_revenue
+      fpa: revenue.billed_revenue
+    reason: >
+      Recognized revenue is Finance's official (GAAP) number. Marketing tracks everything that
+      crossed the platform, Operations what Shorelane earns, and FP&A what was invoiced.
+  sales:   # no default or team rule: always ask
+    choices:
+    - revenue.gmv
+    - revenue.net_revenue
+    - revenue.recognized_revenue
+    - marketing.consumer_orders

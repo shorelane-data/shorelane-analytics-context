@@ -9,9 +9,9 @@
 - **Canonical table** — `nodal-shorelane.shorelane.fct_revenue`
 
 ## Routing triggers
-- IF the question says "revenue" with no qualifier → use `recognized_revenue` and state the assumption.
-- IF the asker says GMV / gross / "what crossed the platform" (Marketing) → `gmv`.
-- IF net / "what we earn" (Ops) → `net_revenue`; IF billings / invoiced (FP&A) → `billed_revenue`; IF cash / collections (Treasury) → `collected_cash`.
+- IF the question says "revenue" or "sales" without naming a measure → follow `company/terms.yaml`.
+- IF the asker says GMV / gross / "what crossed the platform" → `gmv`.
+- IF net / "what we earn" → `net_revenue`; IF billings / invoiced → `billed_revenue`; IF cash / collections → `collected_cash`.
 - IF the question is "how much did we make from the marketplace" → marketplace take **net of refunds**: `fct_orders.net_amount` on marketplace orders at order date, minus marketplace refunds (joined to `fct_orders` on `order_id`, dated at refund date). NOT GMV, and NOT take before refunds. <!-- human-decided 2026-10-27 (Stage 5 correction) -->
 - IF a period total → `fct_revenue`, one measure, sum `amount`.
 - IF revenue by channel / customer / product → DO NOT use `fct_revenue` (it has no dimensions). GMV/net: `fct_orders` at order date (`gross_amount` / `net_amount`). Recognized/billed/collected: join that measure's own event rows to `fct_orders` on `order_id` and group at the measure's own activity date.
