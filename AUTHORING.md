@@ -72,7 +72,7 @@ Every confirmed disambiguation emits a seed or reviewed equivalent variant.
 Positive metric/method seeds require matching IR; negative-kind seeds describe
 appropriate declines, not merely rejected alternatives. Evergreen time tokens
 must be declared in config; absolute windows need a pinned snapshot expectation.
-See `SPEC.md` and `schemas/` for the exact field contracts.
+See `schemas/` for the exact field contracts.
 
 ## Continuing this repo (resume or teammate handoff)
 
