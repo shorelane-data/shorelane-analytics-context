@@ -892,7 +892,20 @@
           "digest": "da5d061c0bec4aa11efbe71f8d249a67be3888ad85750460c860df13d510d5fb"
         }
       }
+    },
+    "ddf09f57e211e7398152eb7bb13d2011b5e6456d": {
+      "revision": "ddf09f57e211e7398152eb7bb13d2011b5e6456d",
+      "content_digest": "4a914af5ac7f75f81ad31346fa6076eab70fc14dfa4118a98ad9324297116bf7",
+      "checked_at": "2026-12-31T18:45:02.542364+00:00",
+      "expires_at": "2027-01-01T18:45:02.542485+00:00",
+      "sources": {
+        "dbt_core": {
+          "status": "checked",
+          "revision": "sha256:da5d061c0bec4aa11efbe71f8d249a67be3888ad85750460c860df13d510d5fb",
+          "digest": "da5d061c0bec4aa11efbe71f8d249a67be3888ad85750460c860df13d510d5fb"
+        }
+      }
     }
   },
-  "last_source_check_run": "52998694518"
+  "last_source_check_run": "53019373081"
 }
