@@ -7,10 +7,10 @@ expected:
   kind: sql_shape
   must_include:
   - Trailing twelve full calendar months; distinct canonical app customer IDs.
-  - Real customers with an order; exclude test/internal and never-ordered profiles.
+  - Real customers with an order. Counting from fct_orders meets this without another filter, because it already excludes test/internal accounts; dim_customers needs account_type = 'customer'.
   must_exclude:
   - Count source identities or sum customer counts across channels.
-  - Copy the customer dashboard’s omitted hygiene filter.
+  - Count from stg_orders, or from dim_customers without account_type = 'customer'; both include test/internal accounts.
 provenance: interview
 lineage:
 - source: dbt_core

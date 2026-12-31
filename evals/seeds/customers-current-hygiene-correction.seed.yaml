@@ -1,6 +1,6 @@
 # SIMULATION TEST ARTIFACT — human review required; historical defect regression.
 # Migrated from ACF v0.2 (2026-10-27); not yet re-validated against v0.3 definitions.
-question: If a customer dashboard again includes test/internal accounts, how should its current customers count be reconciled?
+question: A customer dashboard may be including test/internal accounts again. What is the correct current customers count for the last 12 full months to compare it with?
 domain: customers
 intent: Regression scenario based on the historical dashboard defect, now repaired for tested customer totals. Preserve real-customer eligibility, align windows and canonical grain, and investigate any population difference; do not assume the repaired dashboard still omits hygiene.
 ir:
@@ -9,11 +9,11 @@ ir:
 expected:
   kind: sql_shape
   must_include:
-  - Canonical customer deduplication and account_type customer eligibility.
-  - Align reporting/period boundaries before comparing dashboard values.
-  - Disclose an unfiltered population if established by evidence.
+  - Distinct canonical customers, each counted once.
+  - Test/internal accounts excluded. Counting from fct_orders meets this without another filter; dim_customers needs account_type = 'customer'.
+  - Explicit bounds for the last twelve full calendar months.
   must_exclude:
-  - Remove account hygiene to force dashboard equality.
+  - Include test/internal accounts to match the dashboard.
 provenance: correction
 lineage:
 - source: dbt_core
