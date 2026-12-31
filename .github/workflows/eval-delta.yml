@@ -8,6 +8,7 @@ on:
 permissions:
   contents: read
   pull-requests: write      # to post the delta report as a PR comment
+  id-token: write           # to sign in to Claude with a short-lived GitHub token
 jobs:
   delta:
     env:
@@ -29,9 +30,30 @@ jobs:
       - name: Run paired on/off delta (OSS one-shot runner)
         if: steps.changed.outputs.domains != ''
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}   # BYO key; no key -> graceful skip
+          # Workload Identity Federation: identifiers, not secrets. Do not also set
+          # ANTHROPIC_API_KEY here; even an empty value can block this sign-in.
+          ANTHROPIC_FEDERATION_RULE_ID: fdrl_01EyDg9b8gWHNv92ZaDaiEkP
+          ANTHROPIC_ORGANIZATION_ID: 4114da0a-ac43-4dbc-9908-a6a8abdd6e55
+          ANTHROPIC_SERVICE_ACCOUNT_ID: svac_01UxKXzTuxjfXJfSZaJECWFH
+          ANTHROPIC_WORKSPACE_ID: wrkspc_01UkFQieTuTE8S13kX2JDDqe
+          ANTHROPIC_IDENTITY_TOKEN_FILE: ${{ runner.temp }}/anthropic-identity-token
           NODAL_CHANGED_DOMAINS: ${{ steps.changed.outputs.domains }}
         run: |
+          set -o pipefail           # a failed run must not look green behind tee
+          fetch_token() {
+            curl -sSf -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+              "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=https://api.anthropic.com" \
+              | jq -er .value > "$ANTHROPIC_IDENTITY_TOKEN_FILE.new" &&
+              mv "$ANTHROPIC_IDENTITY_TOKEN_FILE.new" "$ANTHROPIC_IDENTITY_TOKEN_FILE"
+          }
+          if [ -n "${ACTIONS_ID_TOKEN_REQUEST_URL:-}" ]; then
+            fetch_token
+            # Tokens last about five minutes and work once, so keep a fresh one on disk.
+            while sleep 120; do fetch_token || true; done &
+            trap "kill $! 2>/dev/null || true" EXIT
+          else
+            unset ANTHROPIC_FEDERATION_RULE_ID   # pull requests from forks get no token: skip
+          fi
           python -m eval_harness.run \
             --adapter acf \
             --domains "$NODAL_CHANGED_DOMAINS" \
