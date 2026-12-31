@@ -19,7 +19,10 @@ expression:
   - field: order_date
     op: '>='
     value: <first day of snapshot_month minus 11 months>
-    reason: The trailing-12-month window; without it this counts every customer ever.
+    reason: >
+      The trailing-12-month window; without it this counts every customer ever. Snapshot September
+      2026 means 2025-10-01 through 2026-09-30, 12 full months. Counting back from the first day of
+      the month after the snapshot, subtract 12 months, not 11.
   - field: order_date
     op: '<='
     value: <last day of snapshot_month>

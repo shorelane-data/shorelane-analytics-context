@@ -4,6 +4,8 @@ name: net_revenue
 definition: >
   What Shorelane earns at the point of sale: d2c and subscription fees in full plus only the marketplace commission (take), minus refunds (negative rows, dated at refund date). Ops/COO's measure.
 aliases: ['net']
+alias_notes:   # human-decided 2026-10-27; full rule in reference.md
+- '"How much did we make from the marketplace" always means this metric for marketplace orders, net of refunds; do not ask which measure.'
 grain: one fct_revenue row = one underlying money movement (identifiers dropped); sum amount over an explicit activity_date range
 temporal_kind: flow
 parameters:

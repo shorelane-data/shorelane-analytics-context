@@ -5,6 +5,8 @@ definition: >
   sliceable form of revenue.gmv: use it for GMV by channel or segment; totals must reconcile to
   revenue.gmv for the same period.
 aliases: [GMV by channel]
+alias_notes:   # GMV by channel default confirmed by Ron Potok 2026-12-31
+- GMV split by channel always means this metric; do not ask which GMV. revenue.gmv is the total and has no channel. Use consumer_gmv only when the question says consumer.
 grain: order (fct_orders)
 temporal_kind: flow
 parameters: [{shared: period}]
