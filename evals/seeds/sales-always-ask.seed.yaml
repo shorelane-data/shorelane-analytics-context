@@ -1,0 +1,11 @@
+# Rule human-confirmed 2026-12-31 (Ron Potok): "sales" has no default, so always ask.
+question: "What were sales last quarter?"
+domain: revenue
+intent: >
+  "Sales" is not a defined measure and company/terms.yaml gives it no default or team
+  rule. Ask which measure is meant: GMV, net revenue, recognized revenue or the count of
+  consumer orders. Picking any of them, even with the assumption stated, is wrong.
+expected:
+  kind: negative
+  reason: unresolved_semantics
+provenance: interview

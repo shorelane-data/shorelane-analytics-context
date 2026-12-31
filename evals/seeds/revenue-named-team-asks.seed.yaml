@@ -1,0 +1,12 @@
+# Rule human-confirmed 2026-12-31 (Ron Potok): a question that names a team asks which measure is meant.
+question: "What was Marketing's revenue last quarter?"
+domain: revenue
+intent: >
+  The question names a team, so "revenue" does not stand alone. Ask which measure is
+  meant. Do not assume GMV because Marketing is named, and do not fall back to the
+  default, recognized revenue. This does not test the Marketing team rule, which depends
+  on who is asking; the harness has no asker identity.
+expected:
+  kind: negative
+  reason: unresolved_semantics
+provenance: interview
